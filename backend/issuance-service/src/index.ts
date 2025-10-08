@@ -10,12 +10,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/", routes);
+app.use("/api", routes);
+export default app; // export for tests
 
 const PORT = process.env.PORT || 3000;
 
-connectDB().then(() => {
+if (process.env.NODE_ENV !== "test") {
+  connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Issuance service running on port ${PORT}`);
   });
 });
+}
+
+

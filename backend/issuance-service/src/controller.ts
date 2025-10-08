@@ -10,16 +10,19 @@ export const issueCredential = async (req: Request, res: Response) => {
 
     const exists = await Credential.findOne({ credentialId });
     if (exists) {
-      return res.json({ message: "Credential already issued" });
+        return res.status(200).json({
+        message: "Credential already issued",
+        data: exists, 
+      });
     }
 
     const worker = process.env.WORKER_ID || "worker-unknown";
 
     const newCredential = await Credential.create({ credentialId, name, email, worker });
 
-    return res.json({
-      message: `Credential issued by ${worker}`,
-      credential: newCredential,
+     return res.status(201).json({
+      message: "Credential issued",
+      data: newCredential, 
     });
   } catch (error) {
     console.error(error);
