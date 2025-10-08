@@ -3,19 +3,19 @@ import { Credential } from "./model";
 
 export const issueCredential = async (req: Request, res: Response) => {
   try {
-    const { id, name, email } = req.body;
-    if (!id || !name || !email) {
+    const { credentialId, name, email } = req.body;
+    if (!credentialId || !name || !email) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const exists = await Credential.findOne({ id });
+    const exists = await Credential.findOne({ credentialId });
     if (exists) {
       return res.json({ message: "Credential already issued" });
     }
 
     const worker = process.env.WORKER_ID || "worker-unknown";
 
-    const newCredential = await Credential.create({ id, name, email, worker });
+    const newCredential = await Credential.create({ credentialId, name, email, worker });
 
     return res.json({
       message: `Credential issued by ${worker}`,
