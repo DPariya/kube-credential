@@ -10,7 +10,7 @@
     "module": "CommonJS",
     "target": "ES2020",
     "moduleResolution": "node",
-    "types": [],
+    "types": ["node", "jest"],
     // For nodejs:
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -39,6 +39,6 @@
     "resolveJsonModule": true,
     "isolatedModules": false
   },
-  "include": ["src"],
+  "include": ["src", "../verification-service/src/tests/verification.test.ts"],
   "exclude": ["node_modules", "dist"]
 }
