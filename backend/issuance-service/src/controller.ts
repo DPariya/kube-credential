@@ -1,0 +1,28 @@
+import { type Request, type Response } from "express";
+import { Credential } from "./model";
+
+export const issueCredential = async (req: Request, res: Response) => {
+  try {
+    const { id, name, email } = req.body;
+    if (!id || !name || !email) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    const exists = await Credential.findOne({ id });
+    if (exists) {
+      return res.json({ message: "Credential already issued" });
+    }
+
+    const worker = process.env.WORKER_ID || "worker-unknown";
+
+    const newCredential = await Credential.create({ id, name, email, worker });
+
+    return res.json({
+      message: `Credential issued by ${worker}`,
+      credential: newCredential,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
