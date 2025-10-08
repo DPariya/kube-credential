@@ -39,6 +39,6 @@
     "resolveJsonModule": true,
     "isolatedModules": false
   },
-  "include": ["src", "../verification-service/src/tests/verification.test.ts"],
+  "include": ["src"],
   "exclude": ["node_modules", "dist"]
 }
