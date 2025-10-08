@@ -7,14 +7,19 @@ import routes from './routes';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5002;
+const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
 app.use('/api', routes);
 
-app.get('/', (_req, res) => res.send('Kube Credential Verification Service running'));
+export default app; // export for tests
 
-connectDB();
 
-app.listen(PORT, () => console.log(`Verification Service running on port ${PORT}`));
+if (process.env.NODE_ENV !== "test") {
+  connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Issuance service running on port ${PORT}`);
+  });
+});
+}

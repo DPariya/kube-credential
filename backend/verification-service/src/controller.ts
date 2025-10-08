@@ -10,13 +10,12 @@ export const verifyCredential = async (req: Request, res: Response) => {
 
     const credential = await Credential.findOne({ credentialId: req.body.credentialId });
     if (!credential) {
-      return res.status(404).json({ message: 'Credential not issued' });
+      return res.status(404).json({  message: "Credential not found"});
     }
 
-    return res.json({
-      message: 'Credential valid',
-      worker: credential.worker,
-      timestamp: credential.timestamp,
+    return res.status(200).json({
+      message: "Credential is valid",
+      data: credential,
     });
   } catch (error) {
     console.error('Verification error:', error);
